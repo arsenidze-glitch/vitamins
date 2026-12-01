@@ -151,11 +151,10 @@ footer { border-top: 1px solid var(--border); }
   .search { grid-column: 1 / -1; grid-row: 2; width: 100%; min-height: 41px; }
   .search input { height: 39px; }
   .hero { min-height: auto; align-items: flex-start; margin-top: 12px; border-radius: 14px; }
-  .hero-copy { width: 100%; max-width: none; padding: 19px 15px clamp(150px, 46vw, 325px); }
-  .hero-image { object-fit: contain; object-position: right bottom; }
-  .hero::after { content: ''; pointer-events: none; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--accent) 0 52%, transparent 75%); }
-  .hero h1 { font-size: clamp(48px, 10vw, 68px); margin-block: 15px 11px; }
-  .hero p { max-width: 275px; margin-bottom: 15px; font-size: 14px; }
+  .hero-copy { width: 100%; max-width: none; padding: 16px 15px clamp(151px, 40vw, 285px); }
+  .hero .hero-image { top: auto !important; height: clamp(175px, 46vw, 310px) !important; object-fit: cover; object-position: right center; mask-image: linear-gradient(transparent, var(--foreground) 24%); }
+  .hero h1 { font-size: clamp(44px, 10vw, 68px); margin-block: 12px 9px; }
+  .hero p { max-width: 275px; margin-bottom: 13px; font-size: 14px; }
   .hero-index { right: 9px; bottom: 9px; }
   .section { margin-top: 33px; }
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }

@@ -77,9 +77,9 @@ export function Storefront() {
         <section className="hero" aria-labelledby="hero-heading">
           <Image className="hero-image" src="/vitaflux-hero.webp" alt="" fill preload sizes="(max-width: 768px) 100vw, 1280px" />
           <div className="hero-copy">
-            <span className="eyebrow"><Leaf size={15} aria-hidden="true" /> ЩОДЕННА ТУРБОТА ПРО СЕБЕ</span>
+            <span className="eyebrow"><Leaf size={15} aria-hidden="true" /> ЩОДЕННА ТУРБОТА</span>
             <h1 id="hero-heading">Добре бути<br />в <em>балансі.</em></h1>
-            <p>Вітаміни й добавки для вашого ритму життя. Знайдіть те, що підходить саме вам.</p>
+            <p>Вітаміни й добавки для вашого ритму життя.</p>
             <a className="primary-action" href="#catalog" onClick={() => choose('Усі товари')}>Перейти до каталогу <ArrowRight size={18} /></a>
           </div>
           <a className="hero-index" href="#categories" aria-label="Дивитися категорії"><ArrowDown size={18} /></a>
