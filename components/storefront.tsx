@@ -24,7 +24,7 @@ export function Storefront() {
             <li><Truck size={16} aria-hidden="true" /> Новою поштою по Україні</li>
           </ul>
         </div>
-        <div className="hero-media"><Image className="hero-image" src="/vitamins-hero.webp" alt="" fill preload sizes="(max-width: 740px) 100vw, (max-width: 1376px) 56vw, 740px" /></div>
+        <div className="hero-media"><Image className="hero-image" src="/vitamins-hero-branded.webp" alt="" fill preload sizes="(max-width: 740px) 100vw, (max-width: 1376px) 56vw, 740px" /></div>
         <a className="hero-index" href="#categories" aria-label="Дивитися категорії"><ArrowDown size={18} /></a>
       </section>
       <section id="categories" className="section" aria-labelledby="categories-title">
