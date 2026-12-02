@@ -154,11 +154,13 @@ footer { border-top: 1px solid var(--border); }
 .catalog-products, .related-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .product-visual { display: block; position: relative; }
 .product-visual:focus-visible { outline-offset: -4px; }
-.product-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(20px, 4vw, 62px); }
-.product-detail-media { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.product-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'media heading' 'media copy'; grid-template-rows: auto 1fr; align-items: start; column-gap: clamp(20px, 4vw, 62px); row-gap: 14px; }
+.product-detail-heading { grid-area: heading; }
+.product-detail-media { grid-area: media; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 .media-caption { display: flex; align-items: center; gap: 8px; padding: 13px 16px; font-size: 14px; font-weight: 700; }
-.product-detail-copy > p:not(.section-kicker) { margin-block: 12px; }
-.product-spec-line { color: var(--muted-foreground); font-weight: 800; }
+.product-detail-copy { grid-area: copy; }
+.product-description { line-height: 1.6; }
+.product-spec-line { margin-top: 10px; color: var(--muted-foreground); font-weight: 800; }
 .purchase-block { border-block: 1px solid var(--border); margin-block: 24px; padding-block: 15px; }
 .purchase-price { display: flex; align-items: baseline; gap: 9px; font-size: 33px; font-weight: 800; }
 .purchase-price span { color: var(--muted-foreground); font-size: 14px; font-weight: 600; }
@@ -224,6 +226,10 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 740px) {
   .route-main { padding-block: 15px 42px; }
   .route-columns, .product-detail-grid, .login-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .product-detail-grid { grid-template-areas: 'heading' 'media' 'copy'; grid-template-rows: auto auto auto; }
+  .product-detail-media { width: min(100%, 230px); justify-self: center; }
+  .product-detail-media .media-caption { padding: 8px 10px; }
+  .purchase-block { margin-block: 16px; }
   .catalog-sidebar { padding: 10px 12px 4px; gap: 4px; }
   .catalog-sidebar h2 { font-size: 16px; letter-spacing: normal; }
   .category-list { flex-direction: row; gap: 6px; overflow-x: auto; padding: 4px 3px 8px; scrollbar-width: thin; scrollbar-color: var(--muted-foreground) var(--secondary); }
