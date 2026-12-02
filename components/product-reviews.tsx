@@ -1,20 +1,49 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { createContext, useContext, useState, type FormEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, MessageSquare, Star } from 'lucide-react'
 
 const pageSize = 3
-const demoReviews = [
-  { name: 'Приклад 1', rating: 5, text: 'Зручно, що в картці одразу видно кількість капсул. Легко порівняти з іншою упаковкою.' },
-  { name: 'Приклад 2', rating: 4, text: 'Хотілося б побачити більшим шрифтом склад на звороті упаковки.' },
-  { name: 'Приклад 3', rating: 5, text: 'Сподобалося, що фото та характеристики зібрані на одній сторінці.' },
-  { name: 'Приклад 4', rating: 3, text: 'Було б корисно додати фото капсули, щоб оцінити її розмір.' },
-  { name: 'Приклад 5', rating: 4, text: 'Порівнювати формати упаковки зручно, але хотілося б бачити більше фото.' },
-  { name: 'Приклад 6', rating: 5, text: 'У картці легко знайти об’єм упаковки та перейти до схожих варіантів.' },
-  { name: 'Приклад 7', rating: 4, text: 'Хотілося б окремим рядком побачити умови зберігання з етикетки.' },
+type Review = { id: string; name: string; rating: number; date: string; text: string }
+
+const demoReviews: Review[] = [
+  { id: 'demo-1', name: 'Олена М.', rating: 5, date: '2026-11-26', text: 'Зручно, що в картці одразу видно кількість капсул. Легко порівняти з іншою упаковкою.' },
+  { id: 'demo-2', name: 'Андрій К.', rating: 4, date: '2026-11-21', text: 'Хотілося б побачити більшим шрифтом склад на звороті упаковки.' },
+  { id: 'demo-3', name: 'Ірина С.', rating: 5, date: '2026-11-18', text: 'Сподобалося, що фото та характеристики зібрані на одній сторінці.' },
+  { id: 'demo-4', name: 'Максим П.', rating: 3, date: '2026-11-12', text: 'Було б корисно додати фото капсули, щоб оцінити її розмір.' },
+  { id: 'demo-5', name: 'Наталія В.', rating: 4, date: '2026-11-08', text: 'Порівнювати формати упаковки зручно, але хотілося б бачити більше фото.' },
+  { id: 'demo-6', name: 'Марія Л.', rating: 5, date: '2026-11-03', text: 'У картці легко знайти об’єм упаковки та перейти до схожих варіантів.' },
+  { id: 'demo-7', name: 'Олексій Д.', rating: 4, date: '2026-10-30', text: 'Хотілося б окремим рядком побачити умови зберігання з етикетки.' },
 ]
 
-type Review = (typeof demoReviews)[number]
+const reviewDateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' })
+const reviewScoreFormat = new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const ReviewsContext = createContext<{ reviews: Review[]; addReview: (review: Review) => void } | null>(null)
+
+export function ProductReviewProvider({ productId, children }: { productId: string; children: ReactNode }) {
+  const [reviews, setReviews] = useState(() => productId === 'omega-3' ? demoReviews : [])
+
+  return <ReviewsContext.Provider value={{ reviews, addReview: review => setReviews(current => [review, ...current]) }}>
+    {children}
+  </ReviewsContext.Provider>
+}
+
+function useProductReviews() {
+  const context = useContext(ReviewsContext)
+  if (!context) throw new Error('Product review components require ProductReviewProvider')
+  return context
+}
+
+export function ProductRating() {
+  const { reviews } = useProductReviews()
+  const total = reviews.length
+  const average = total ? reviews.reduce((sum, review) => sum + review.rating, 0) / total : 0
+
+  return <a href="#reviews" className="product-rating-link" aria-live="polite">
+    <Star size={16} fill={total ? 'currentColor' : 'none'} aria-hidden="true" />
+    {total ? <><strong>{reviewScoreFormat.format(average)} з 5</strong><span>· Демооцінок: {total}</span></> : <span>Поки без оцінок</span>}
+  </a>
+}
 
 function ReviewForm({ onAdd }: { onAdd: (review: Review) => void }) {
   const [name, setName] = useState('')
@@ -28,7 +57,7 @@ function ReviewForm({ onAdd }: { onAdd: (review: Review) => void }) {
       setStatus('Вкажіть ім’я (від 2 символів), оцінку та відгук (від 10 символів).')
       return
     }
-    onAdd({ name: name.trim(), rating: Number(rating), text: text.trim() })
+    onAdd({ id: crypto.randomUUID(), name: name.trim(), rating: Number(rating), date: new Date().toISOString(), text: text.trim() })
     setName('')
     setRating('')
     setText('')
@@ -57,11 +86,9 @@ function ReviewForm({ onAdd }: { onAdd: (review: Review) => void }) {
   )
 }
 
-export function ProductReviews({ productId, initialPage }: { productId: string; initialPage: number }) {
-  const [submissions, setSubmissions] = useState<Review[]>([])
+export function ProductReviews({ initialPage }: { initialPage: number }) {
+  const { reviews, addReview } = useProductReviews()
   const [page, setPage] = useState(initialPage)
-  const examples = productId === 'omega-3' ? demoReviews : []
-  const reviews = [...submissions, ...examples]
   const totalPages = Math.max(1, Math.ceil(reviews.length / pageSize))
   const currentPage = Math.min(page, totalPages)
   const offset = (currentPage - 1) * pageSize
@@ -80,10 +107,13 @@ export function ProductReviews({ productId, initialPage }: { productId: string; 
             <>
               <p id="demo-review-note" className="product-review-toolbar">Демонстраційні відгуки, не оцінки покупців.</p>
               <ul className="product-review-list" aria-describedby="demo-review-note">
-                {reviews.slice(offset, offset + pageSize).map((review, index) => (
-                  <li key={offset + index}>
+                {reviews.slice(offset, offset + pageSize).map(review => (
+                  <li key={review.id}>
                     <div className="product-review-meta">
-                      <strong>{review.name}</strong>
+                      <div className="product-review-author">
+                        <strong>{review.name}</strong>
+                        <time dateTime={review.date}>{reviewDateFormat.format(new Date(review.date))}</time>
+                      </div>
                       <span className="product-review-stars" role="img" aria-label={`Оцінка ${review.rating} з 5`}>
                         {[1, 2, 3, 4, 5].map(value => <Star key={value} size={16} fill={value <= review.rating ? 'currentColor' : 'none'} aria-hidden="true" />)}
                       </span>
@@ -102,7 +132,7 @@ export function ProductReviews({ productId, initialPage }: { productId: string; 
             </>
           )}
         </div>
-        <ReviewForm onAdd={review => { setSubmissions(current => [review, ...current]); setPage(1) }} />
+        <ReviewForm onAdd={review => { addReview(review); setPage(1) }} />
       </div>
     </section>
   )
