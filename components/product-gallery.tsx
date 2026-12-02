@@ -2,14 +2,14 @@
 
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
-import type { Product } from '@/lib/catalog'
+import { productGalleryPhotos, type Product } from '@/lib/catalog'
 import { ProductPhoto } from './product-card'
 
 export function ProductGallery({ product }: { product: Product }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const [index, setIndex] = useState(0)
-  const photos = product.photos ?? []
+  const photos = productGalleryPhotos(product)
   const count = photos.length + 1
   const photo = photos[index - 1]
   const move = (delta: number) => setIndex(current => (current + delta + count) % count)
@@ -36,7 +36,7 @@ export function ProductGallery({ product }: { product: Product }) {
         </div>
         {count > 1 && <nav className="product-gallery-controls" aria-label="Фото товару">
           <button type="button" className="icon-button" aria-label="Попереднє фото" onClick={() => move(-1)}><ChevronLeft size={20} /></button>
-          <span aria-live="polite">Фото {index + 1} з {count}</span>
+          <span className="text-center" aria-live="polite">Фото {index + 1} з {count}{photo && 'illustrative' in photo && <small className="block text-sm">Згенерована ілюстрація, не фото товару</small>}</span>
           <button type="button" className="icon-button" aria-label="Наступне фото" onClick={() => move(1)}><ChevronRight size={20} /></button>
         </nav>}
       </div>
