@@ -81,7 +81,10 @@ button { cursor: pointer; }
 .hero { position: relative; isolation: isolate; min-height: 464px; display: flex; align-items: stretch; overflow: hidden; margin-top: 23px; border-radius: 21px; background: var(--accent); color: var(--foreground); }
 .hero-media { position: relative; flex: 1; min-width: 0; mask-image: linear-gradient(to right, transparent, var(--foreground) 23%); }
 .hero-image { object-fit: cover; object-position: center 52%; }
-.hero-copy { flex: 0 0 46%; align-self: center; padding: 50px 0 50px clamp(30px, 5.2vw, 78px); }
+.hero-copy { flex: 0 0 46%; align-self: center; padding: 32px 12px 32px clamp(30px, 5.2vw, 78px); }
+.hero-services { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 8px; margin-top: 16px; color: var(--primary); font-size: 14px; font-weight: 750; }
+.hero-services li { display: inline-flex; align-items: center; gap: 6px; }
+.hero-services svg { flex: none; }
 .eyebrow, .section-kicker { display: inline-flex; align-items: center; gap: 7px; color: var(--primary); letter-spacing: .1em; font-size: 14px; font-weight: 800; }
 .eyebrow { padding: 6px 11px; background: color-mix(in srgb, var(--background) 67%, transparent); border-radius: 30px; }
 .hero .eyebrow { letter-spacing: .02em; }

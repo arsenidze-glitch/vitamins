@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { categories, products } from '@/lib/catalog'
 import { popularBrands } from '@/lib/storefront-content'
 import { ProductCard } from './product-card'
@@ -19,6 +19,10 @@ export function Storefront() {
           <h1 id="hero-heading">Вітаміни<br />на щодень.</h1>
           <p>Вітаміни, мінерали й добавки для вашого ритму життя.</p>
           <Link className="primary-action" href="/catalog">Перейти до каталогу <ArrowRight size={18} /></Link>
+          <ul className="hero-services" role="list">
+            <li><ShoppingBag size={16} aria-hidden="true" /> Замовлення онлайн</li>
+            <li><Truck size={16} aria-hidden="true" /> Новою поштою по Україні</li>
+          </ul>
         </div>
         <div className="hero-media"><Image className="hero-image" src="/vitamins-hero.webp" alt="" fill preload sizes="(max-width: 740px) 100vw, (max-width: 1376px) 56vw, 740px" /></div>
         <a className="hero-index" href="#categories" aria-label="Дивитися категорії"><ArrowDown size={18} /></a>
