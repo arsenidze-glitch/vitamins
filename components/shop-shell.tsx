@@ -7,6 +7,7 @@ import { ArrowUpRight, Leaf, Menu, Search, ShoppingBag, Truck, UserRound } from 
 import { categories } from '@/lib/catalog'
 import { footerLinks } from '@/lib/storefront-content'
 import { useCart } from './cart-context'
+import { CartFeedback } from './cart-feedback'
 
 function Wordmark() {
   return <Link className="wordmark" href="/" aria-label="витаминс.com.ua — на головну"><span className="brand-mark"><Leaf size={18} strokeWidth={2.25} aria-hidden="true" /></span><span className="brand-name">витаминс<span className="brand-domain">.com.ua</span></span></Link>
@@ -36,7 +37,7 @@ export function ShopShell({ children }: { children: ReactNode }) {
           <div className="header-actions">
             <Link className="delivery-link" href="/#delivery">Про доставку</Link>
             <Link href="/login" className="icon-button" aria-label="Особистий кабінет"><UserRound size={21} /></Link>
-            <Link href="/cart" className="bag-button icon-button" aria-label={`Кошик, товарів: ${count}`}><ShoppingBag size={21} /><span>{count}</span></Link>
+            <Link href="/cart" data-cart-target className="bag-button icon-button" aria-label={`Кошик, товарів: ${count}`}><ShoppingBag size={21} /><span>{count}</span></Link>
           </div>
         </div>
         <nav className="desktop-nav" aria-label="Основна навігація"><div className="shell nav-inner">
@@ -46,6 +47,7 @@ export function ShopShell({ children }: { children: ReactNode }) {
         </div></nav>
       </header>
       {children}
+      <CartFeedback />
       <footer>
         <div className="shell footer-inner">
           <div className="footer-brand"><Wordmark /><p>Вітаміни та добавки для щоденної турботи.</p></div>

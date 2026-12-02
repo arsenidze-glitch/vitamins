@@ -21,10 +21,12 @@ type Product = {
   collections: string[]
   description: string
   ingredient?: string
+  photos?: { src: string; alt: string }[]
+  variants?: { id: string; capsules: number; price: number; demo?: boolean }[]
 }
 
 export const products: Product[] = [
-  { id: 'omega-3', name: 'Омега-3', capsules: 60, strength: '1000 мг', price: 649, category: 'omega', image: '0% 0%', groups: ['Хіти', 'Акції'], collections: ['wellness'], description: 'Омега-3 у капсулах. Упаковка містить 60 капсул; інформацію про джерело та вміст окремих жирних кислот перевіряйте за маркуванням.' },
+  { id: 'omega-3', name: 'Омега-3', capsules: 60, strength: '1000 мг', price: 649, category: 'omega', image: '0% 0%', variants: [{ id: '30', capsules: 30, price: 399, demo: true }, { id: '90', capsules: 90, price: 899, demo: true }], groups: ['Хіти', 'Акції'], collections: ['wellness'], description: 'Омега-3 у капсулах. Упаковка містить 60 капсул; інформацію про джерело та вміст окремих жирних кислот перевіряйте за маркуванням.' },
   { id: 'vitamin-d3', name: 'Вітамін D3', capsules: 90, strength: '2000 МО', price: 399, category: 'vitamins', image: '100% 0%', groups: ['Хіти'], collections: ['wellness'], description: 'Вітамін D3 у капсулах із заявленим дозуванням 2000 МО. В упаковці 90 капсул.' },
   { id: 'magnesium-glycinate', name: 'Магній гліцинат', capsules: 60, strength: '200 мг', price: 579, category: 'minerals', image: '0% 100%', groups: ['Хіти', 'Новинки'], collections: ['sport'], description: 'Магній у формі гліцинату в упаковці на 60 капсул. Точний вміст елементарного магнію наведено на етикетці виробника.' },
   { id: 'vitamin-c', name: 'Вітамін C', capsules: 60, strength: '500 мг', price: 429, category: 'vitamins', image: '100% 100%', groups: ['Хіти', 'Новинки'], collections: ['beauty'], description: 'Вітамін C у капсулах із заявленим дозуванням 500 мг. В упаковці 60 капсул.' },
@@ -43,6 +45,38 @@ export const products: Product[] = [
 ]
 
 export type { Product }
+
+const galleryIllustrations: Partial<Record<string, string>> = {
+  'omega-3': 'Золотисті м’які капсули на керамічній тарілці',
+  'vitamin-d3': 'Зелена гілочка й керамічна тарілка в сонячному світлі',
+  'magnesium-glycinate': 'Дві світлі капсули на сіро-зеленій тарілці',
+  'vitamin-c': 'Половинка апельсина та скибочка на світлому тлі',
+  b12: 'Дві рожеві капсули на бузковій таці',
+  'b-complex': 'Три золотисті капсули на бежевій таці',
+  zinc: 'Дві світлі капсули на сіро-блакитній таці',
+  selenium: 'Цілі та розламаний бразильські горіхи',
+  'algal-omega': 'Крапля бурштинової олії в зеленій ложці поруч із м’якими капсулами',
+  'flax-oil': 'Насіння льону в мисочці та олія в скляній чашці',
+  'l-carnitine': 'Дві білі капсули на зеленій таці',
+  creatine: 'Дві світлі капсули та чайна ложка на бежевій таці',
+  biotin: 'Дві рожеві капсули на світлій круглій тарілці',
+  'hyaluronic-acid': 'Краплі води на прозорій скляній тарілці',
+  inulin: 'Корінь цикорію із зеленим листям',
+  probiotic: 'Дві світлі капсули на м’ятній тарілці',
+}
+
+export function productGalleryPhotos(product: Product) {
+  const illustration = galleryIllustrations[product.id]
+  return [
+    ...(product.photos ?? []),
+    ...(illustration ? [{ src: `/gallery/${product.id}.webp`, alt: illustration, illustrative: true }] : []),
+  ]
+}
+
+export function productPacks(product: Product) {
+  const base = { id: product.id, capsules: product.capsules, price: product.price, demo: false }
+  return [base, ...(product.variants ?? []).map(pack => ({ ...pack, id: `${product.id}:${pack.id}`, demo: pack.demo ?? false }))].sort((a, b) => a.capsules - b.capsules)
+}
 
 export function belongsToCategory(product: Product, slug: string) {
   return product.category === slug || product.collections.includes(slug)
