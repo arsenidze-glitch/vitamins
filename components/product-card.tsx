@@ -11,14 +11,14 @@ export function ProductPhoto({ product, decorative = false }: { product: Product
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const { change, lines } = useCart()
+  const { add, lines } = useCart()
   const quantity = lines.find(line => line.id === product.id)?.quantity ?? 0
   const tag = product.groups.includes('Акції') ? 'Акція' : product.groups.includes('Новинки') ? 'Новинка' : null
   const href = `/product/${product.id}`
   return <article className="product">
     <div className="product-visual"><ProductPhoto product={product} decorative />{tag && <span className="product-tag">{tag}</span>}<span className="product-open" aria-hidden="true"><ArrowUpRight size={18} /></span></div>
     <div className="product-info"><h3><Link className="product-link" href={href}>{product.name}</Link></h3><p>{details(product)}</p>
-      <div className="product-bottom"><strong>{money(product.price)}</strong><button type="button" className="icon-button add-button" disabled={quantity === MAX_QUANTITY} aria-label={`Додати в кошик: ${product.name}`} onClick={() => change(product.id, 1)}>{quantity ? <><Check size={17} /><span>{quantity}</span></> : <Plus size={20} />}</button></div>
+      <div className="product-bottom"><strong>{money(product.price)}</strong><button type="button" className="icon-button add-button" disabled={quantity === MAX_QUANTITY} aria-label={`Додати в кошик: ${product.name}`} onClick={event => add(product.id, 1, product.name, event.currentTarget, event.currentTarget.closest('article')?.querySelector<HTMLElement>('.product-visual > :first-child') ?? null)}>{quantity ? <><Check size={17} /><span>{quantity}</span></> : <Plus size={20} />}</button></div>
       <span className="sr-only" role="status">{quantity > 0 ? `У кошику: ${product.name}, ${quantity} шт.` : ''}</span>
     </div>
   </article>

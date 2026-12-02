@@ -19,7 +19,7 @@ export function ProductPurchase({ product }: { product: Product }) {
   const [packId, setPackId] = useState(product.id)
   const packs = productPacks(product)
   const pack = packs.find(option => option.id === packId) ?? packs[0]
-  const { change, lines } = useCart()
+  const { add, lines } = useCart()
   const inCart = lines.find(line => line.id === pack.id)?.quantity ?? 0
   const remaining = MAX_QUANTITY - inCart
   const selected = Math.max(1, Math.min(quantity, remaining))
@@ -36,7 +36,11 @@ export function ProductPurchase({ product }: { product: Product }) {
     <p className="purchase-price" aria-live="polite">{money(pack.price)} <span>за упаковку{pack.demo && ' · демоціна'}</span></p>
     <div className="purchase-actions">
       <Quantity value={selected} max={remaining} label={product.name} decrement={() => setQuantity(selected - 1)} increment={() => setQuantity(selected + 1)} />
-      <button className="primary-action" type="button" disabled={!remaining} onClick={() => { change(pack.id, selected); setQuantity(1) }}><ShoppingBag size={19} /> Додати в кошик</button>
+      <button className="primary-action" type="button" disabled={!remaining} onClick={event => {
+        const photo = document.querySelector<HTMLElement>('.product-gallery-trigger > :first-child')
+        add(pack.id, selected, product.name, event.currentTarget, photo)
+        setQuantity(1)
+      }}><ShoppingBag size={19} /> Додати в кошик</button>
     </div>
     <div className="purchase-status" role="status">{inCart > 0 && <Link className="text-link" href="/cart">У кошику: {inCart} шт. · Переглянути кошик</Link>}{!remaining && <p>Досягнуто ліміту на цю упаковку.</p>}</div>
   </div>
