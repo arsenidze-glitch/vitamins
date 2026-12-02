@@ -231,8 +231,17 @@ html:has(.product-gallery-dialog[open]) { overflow: hidden; }
 .product-review-list li { padding-block: 14px; }
 .product-review-list li + li { border-top: 1px solid var(--border); }
 .product-review-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; font-weight: 750; }
-.product-review-pagination a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; color: var(--primary); }
-.product-review-pagination a:hover { background: var(--secondary); color: var(--secondary-foreground); }
+.product-review-pagination button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; color: var(--primary); cursor: pointer; }
+.product-review-pagination button:not([aria-disabled=true]):hover { background: var(--secondary); color: var(--secondary-foreground); }
+.product-review-pagination button[aria-disabled=true] { opacity: .5; cursor: default; }
+.product-review-layout { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+.product-review-results { flex: 2 1 360px; min-width: 0; }
+.product-review-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+.product-review-list li { overflow-wrap: anywhere; }
+.product-review-stars { display: inline-flex; gap: 3px; color: var(--primary); }
+.product-review-form { display: flex; flex: 1 1 290px; flex-direction: column; gap: 12px; min-width: 0; border: 1px solid var(--border); padding: 18px; border-radius: 12px; background: var(--card); color: var(--card-foreground); }
+.product-review-form h3 { font-size: 19px; font-weight: 800; }
+.product-review-form .primary-action { align-self: flex-start; }
 .product-spec-line { margin-top: 10px; color: var(--muted-foreground); font-weight: 800; }
 .purchase-block { border-block: 1px solid var(--border); margin-block: 24px; padding-block: 15px; }
 .purchase-price { display: flex; align-items: baseline; gap: 9px; font-size: 33px; font-weight: 800; }
