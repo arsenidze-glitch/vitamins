@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowUpRight, Leaf, Menu, Search, ShoppingBag, Truck, UserRound } from 'lucide-react'
 import { categories } from '@/lib/catalog'
+import { footerLinks } from '@/lib/storefront-content'
 import { useCart } from './cart-context'
 
 function Wordmark() {
@@ -45,7 +46,17 @@ export function ShopShell({ children }: { children: ReactNode }) {
         </div></nav>
       </header>
       {children}
-      <footer><div className="shell footer-inner"><Wordmark /><p>Вітаміни та добавки для щоденної турботи.</p><a className="text-link" href="#top">На початок <ArrowUpRight size={16} /></a></div></footer>
+      <footer>
+        <div className="shell footer-inner">
+          <div className="footer-brand"><Wordmark /><p>Вітаміни та добавки для щоденної турботи.</p></div>
+          <nav aria-label="Меню в підвалі">
+            <ul className="footer-links" role="list">
+              {footerLinks.map(({ label, href }) => <li key={href}><Link className="text-link" href={href}>{label}</Link></li>)}
+            </ul>
+          </nav>
+          <a className="text-link" href="#top">На початок <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </footer>
     </div>
   )
 }
