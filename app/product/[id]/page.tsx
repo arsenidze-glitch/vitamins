@@ -10,7 +10,7 @@ export function generateStaticParams() { return products.map(({ id }) => ({ id }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params
   const product = products.find(item => item.id === id)
-  return product ? { title: `${product.name} — Vitaflux`, description: product.description } : {}
+  return product ? { title: `${product.name} — витаминс.com.ua`, description: product.description } : {}
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -23,7 +23,7 @@ export default async function ProductPage({ params }: Props) {
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><Link href={`/catalog/${product.category}`}>{category?.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
     <div className="product-detail-grid">
       <header className="product-detail-heading">
-        <p className="section-kicker">VITAFLUX / {category?.name}</p>
+        <p className="section-kicker">{category?.name}</p>
         <h1>{product.name}</h1>
         <p className="product-spec-line">{details(product)}</p>
       </header>

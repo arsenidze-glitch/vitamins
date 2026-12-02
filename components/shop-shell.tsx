@@ -8,7 +8,7 @@ import { categories } from '@/lib/catalog'
 import { useCart } from './cart-context'
 
 function Wordmark() {
-  return <Link className="wordmark" href="/" aria-label="Vitaflux — на головну"><span className="brand-mark"><Leaf size={18} strokeWidth={2.25} /></span>vitaflux<span className="brand-dot">.</span></Link>
+  return <Link className="wordmark" href="/" aria-label="витаминс.com.ua — на головну"><span className="brand-mark"><Leaf size={18} strokeWidth={2.25} aria-hidden="true" /></span><span className="brand-name">витаминс<span className="brand-domain">.com.ua</span></span></Link>
 }
 
 export function ShopShell({ children }: { children: ReactNode }) {

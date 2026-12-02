@@ -8,8 +8,8 @@ import './globals.css'
 const manrope = Manrope({ subsets: ['latin', 'cyrillic'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
-  title: 'Vitaflux — вітаміни та добавки для щоденної турботи',
-  description: 'Знайдіть вітаміни, мінерали та харчові добавки для вашого ритму життя у вітрині Vitaflux.',
+  title: 'витаминс.com.ua — вітаміни та добавки на щодень',
+  description: 'Знайдіть вітаміни, мінерали та харчові добавки для вашого ритму життя на витаминс.com.ua.',
   icons: { icon: '/vitaflux-icon.svg' },
 }
 

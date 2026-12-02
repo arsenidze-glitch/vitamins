@@ -23,7 +23,7 @@ export function CatalogView({ slug, initialQuery, initialOffer }: { slug?: strin
   const Icon = category?.icon ?? PackageSearch
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span>{category ? <><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></> : <span aria-current="page">Каталог</span>}</nav>
-    <section className="route-hero"><div><p className="section-kicker">КАТАЛОГ VITAFLUX</p><h1>{category?.name ?? 'Усі товари'}</h1><p>{category?.description ?? 'Порівняйте вітаміни, мінерали й добавки за ціною, дозуванням і розміром упаковки.'}</p></div><Icon size={54} strokeWidth={1.25} aria-hidden="true" /></section>
+    <section className="route-hero"><div><p className="section-kicker">КАТАЛОГ</p><h1>{category?.name ?? 'Усі товари'}</h1><p>{category?.description ?? 'Порівняйте вітаміни, мінерали й добавки за ціною, дозуванням і розміром упаковки.'}</p></div><Icon size={54} strokeWidth={1.25} aria-hidden="true" /></section>
     <div className="route-columns catalog-columns">
       <aside className="shop-panel catalog-sidebar" aria-label="Категорії та фільтри">
         <h2>Категорії</h2>

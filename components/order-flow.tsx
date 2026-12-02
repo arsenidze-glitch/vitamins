@@ -66,7 +66,7 @@ export function CartPageContent() {
 
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><span aria-current="page">Кошик</span></nav>
-    <div className="route-heading"><p className="section-kicker">VITAFLUX / КОШИК</p><h1>{receipt ? 'Демооформлення завершено' : count ? 'Оформлення замовлення' : 'Кошик'}</h1></div>
+    <div className="route-heading"><p className="section-kicker">ВАШ КОШИК</p><h1>{receipt ? 'Демооформлення завершено' : count ? 'Оформлення замовлення' : 'Кошик'}</h1></div>
     {receipt ? <section className="shop-panel order-empty" aria-label="Результат оформлення" tabIndex={-1} ref={node => node?.focus()}>
       <span className="category-icon"><CheckCircle2 size={26} /></span><h2>Підсумок перевірено</h2>
       <p><strong>{receipt.count} шт. · {money(receipt.total)}</strong> · {receipt.delivery}</p>
