@@ -2,9 +2,12 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, PackageSearch, SlidersHorizontal } from 'lucide-react'
-import { categories, details, products } from '@/lib/catalog'
+import { PackageSearch, SlidersHorizontal } from 'lucide-react'
+import { belongsToCategory, categories, details, products } from '@/lib/catalog'
 import { ProductCard } from './product-card'
+
+const packSizes = [...new Set(products.map(product => product.capsules))].sort((a, b) => a - b)
+const categoryCounts = new Map(categories.map(({ slug }) => [slug, products.filter(product => belongsToCategory(product, slug)).length]))
 
 export function CatalogView({ slug, initialQuery, initialOffer }: { slug?: string; initialQuery: string; initialOffer: boolean }) {
   const category = categories.find(item => item.slug === slug)
@@ -13,7 +16,7 @@ export function CatalogView({ slug, initialQuery, initialOffer }: { slug?: strin
   const [capsules, setCapsules] = useState('')
   const [max, setMax] = useState('')
   const [sort, setSort] = useState('popular')
-  const matches = products.filter(product => (!slug || product.category === slug || product.collections.includes(slug)) && (!offer || product.groups.includes('Акції')) && (!capsules || product.capsules === Number(capsules)) && (!max || product.price <= Number(max)) && `${product.name} ${details(product)} ${categories.find(item => item.slug === product.category)?.name}`.toLocaleLowerCase('uk').includes(query.trim().toLocaleLowerCase('uk')))
+  const matches = products.filter(product => (!slug || belongsToCategory(product, slug)) && (!offer || product.groups.includes('Акції')) && (!capsules || product.capsules === Number(capsules)) && (!max || product.price <= Number(max)) && `${product.name} ${details(product)} ${categories.find(item => item.slug === product.category)?.name}`.toLocaleLowerCase('uk').includes(query.trim().toLocaleLowerCase('uk')))
   if (sort === 'low' || sort === 'high') matches.sort((a, b) => sort === 'low' ? a.price - b.price : b.price - a.price)
   if (sort === 'new') matches.sort((a, b) => Number(b.groups.includes('Новинки')) - Number(a.groups.includes('Новинки')))
   function reset() { setQuery(''); setOffer(false); setCapsules(''); setMax(''); setSort('popular') }
@@ -24,14 +27,14 @@ export function CatalogView({ slug, initialQuery, initialOffer }: { slug?: strin
     <div className="route-columns catalog-columns">
       <aside className="shop-panel catalog-sidebar" aria-label="Категорії та фільтри">
         <h2>Категорії</h2>
-        <nav className="category-list" aria-label="Категорії товарів"><Link href="/catalog" aria-current={!slug ? 'page' : undefined}>Усі товари <ArrowUpRight size={15} /></Link>{categories.map(item => <Link key={item.slug} href={`/catalog/${item.slug}`} aria-current={slug === item.slug ? 'page' : undefined}>{item.name}<ArrowUpRight size={15} /></Link>)}</nav>
-        <div className="panel-rule" />
-        <h2><SlidersHorizontal size={18} /> Фільтри</h2>
+        <nav className="category-list" aria-label="Категорії товарів"><Link href="/catalog" aria-current={!slug ? 'page' : undefined}>Усі товари <span className="category-count">{products.length}</span></Link>{categories.map(item => <Link key={item.slug} href={`/catalog/${item.slug}`} aria-current={slug === item.slug ? 'page' : undefined}>{item.name}<span className="category-count">{categoryCounts.get(item.slug)}</span></Link>)}</nav>
+        <details className="catalog-filters"><summary><SlidersHorizontal size={18} /> Фільтри {(query || offer || capsules || max) && <span className="category-count">Активні</span>}</summary><div className="catalog-filter-fields">
         <label className="shop-field">Назва товару<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Наприклад, магній" /></label>
         <label className="shop-field">Ціна до, ₴<input type="number" min="0" inputMode="numeric" placeholder="Будь-яка" value={max} onChange={event => setMax(event.target.value)} /></label>
-        <label className="shop-field">Кількість в упаковці<select value={capsules} onChange={event => setCapsules(event.target.value)}><option value="">Будь-яка</option><option value="60">60 капсул</option><option value="90">90 капсул</option></select></label>
+        <label className="shop-field">Кількість в упаковці<select value={capsules} onChange={event => setCapsules(event.target.value)}><option value="">Будь-яка</option>{packSizes.map(size => <option key={size} value={size}>{size} капсул</option>)}</select></label>
         <label className="shop-check"><input type="checkbox" checked={offer} onChange={event => setOffer(event.target.checked)} /> Тільки акційні товари</label>
         <button type="button" className="text-link" onClick={reset}>Скинути фільтри</button>
+        </div></details>
       </aside>
       <section className="catalog-results" aria-label="Товари категорії">
         <div className="results-bar"><p role="status">Знайдено: <strong>{matches.length}</strong></p><label className="shop-field result-sort">Сортування<select value={sort} onChange={event => setSort(event.target.value)}><option value="popular">За популярністю</option><option value="low">Від дешевих</option><option value="high">Від дорогих</option><option value="new">Спочатку новинки</option></select></label></div>

@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: Props) {
   const product = products.find(item => item.id === id)
   if (!product) notFound()
   const category = categories.find(item => item.slug === product.category)
-  const related = products.filter(item => item.id !== id).sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+  const related = products.filter(item => item.id !== id && item.category === product.category)
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><Link href={`/catalog/${product.category}`}>{category?.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
     <div className="product-detail-grid">
@@ -29,8 +29,8 @@ export default async function ProductPage({ params }: Props) {
         <ProductPurchase product={product} />
         <div className="product-perks"><div><Truck size={20} /> Варіанти доставки по Україні</div><div><ShieldCheck size={20} /> Без оплати в демоверсії</div></div>
         <div className="product-disclosures">
-          <details open><summary>Характеристики <ChevronDown size={18} /></summary><dl><div><dt>Формат</dt><dd>Капсули</dd></div><div><dt>В упаковці</dt><dd>{product.capsules} капсул</dd></div><div><dt>Дозування на етикетці</dt><dd>{product.strength}</dd></div></dl></details>
-          <details><summary>Склад і застосування <ChevronDown size={18} /></summary><p>Перевіряйте повний склад, алергени та спосіб застосування на упаковці. Харчова добавка не замінює різноманітне харчування.</p></details>
+          <details open><summary>Характеристики <ChevronDown size={18} /></summary><dl><div><dt>Формат</dt><dd>Капсули</dd></div><div><dt>В упаковці</dt><dd>{product.capsules} капсул</dd></div><div><dt>На етикетці</dt><dd>{product.strength}</dd></div><div><dt>Артикул</dt><dd className="font-mono">{product.id.toUpperCase()}</dd></div></dl></details>
+          <details><summary>Склад і застосування <ChevronDown size={18} /></summary>{product.ingredient && <p><strong>Основний компонент:</strong> {product.ingredient}</p>}<p>Перевіряйте повний склад, алергени та спосіб застосування на упаковці. Харчова добавка не замінює різноманітне харчування.</p></details>
           <details><summary>Доставка й оплата <ChevronDown size={18} /></summary><p>Ви можете переглянути способи доставки під час демооформлення. Оплата та реальні відправлення не підключені.</p></details>
         </div>
       </section>

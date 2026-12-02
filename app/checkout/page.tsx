@@ -1,4 +1,3 @@
-import { CheckoutPageContent } from '@/components/order-flow'
+import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'Оформлення — Vitaflux' }
-export default function CheckoutPage() { return <CheckoutPageContent /> }
+export default function CheckoutPage() { redirect('/cart') }
