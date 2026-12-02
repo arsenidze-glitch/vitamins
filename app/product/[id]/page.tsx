@@ -6,7 +6,7 @@ import { ProductCard } from '@/components/product-card'
 import { ProductGallery } from '@/components/product-gallery'
 import { ProductPurchase } from '@/components/product-purchase'
 import { ProductInformation } from '@/components/product-information'
-import { ProductReviews } from '@/components/product-reviews'
+import { ProductRating, ProductReviewProvider, ProductReviews } from '@/components/product-reviews'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -25,12 +25,16 @@ export default async function ProductPage({ params, searchParams }: Props) {
   if (!product) notFound()
   const category = categories.find(item => item.slug === product.category)
   const related = products.filter(item => item.id !== id && item.category === product.category)
+  const { reviews } = await searchParams
+  const reviewPage = typeof reviews === 'string' && /^[1-9]\d*$/.test(reviews) ? Number(reviews) : 1
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><Link href={`/catalog/${product.category}`}>{category?.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
+    <ProductReviewProvider key={product.id} productId={product.id}>
     <div className="product-detail-grid">
       <header className="product-detail-heading">
         <p className="section-kicker">{category?.name}</p>
         <h1>{product.name}</h1>
+        <ProductRating />
         <p className="product-spec-line">{details(product)}</p>
       </header>
       <figure className="product-detail-media"><ProductGallery key={product.id} product={product} /></figure>
@@ -47,7 +51,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
       </div>
     </div>
     <ProductInformation product={product} />
-    <ProductReviews productId={product.id} query={await searchParams} />
+    <ProductReviews initialPage={reviewPage} />
+    </ProductReviewProvider>
     <section className="section related-section"><div className="section-header"><h2>Також у каталозі</h2><Link className="text-link" href="/catalog">Усі товари <ArrowUpRight size={17} /></Link></div><div className="product-grid related-products">{related.map(item => <ProductCard key={item.id} product={item} />)}</div></section>
   </main>
 }
