@@ -4,8 +4,13 @@ import { ArrowUpRight, ChevronDown, Package, ShieldCheck, Truck } from 'lucide-r
 import { categories, details, products } from '@/lib/catalog'
 import { ProductCard, ProductPhoto } from '@/components/product-card'
 import { ProductPurchase } from '@/components/product-purchase'
+import { ProductInformation } from '@/components/product-information'
+import { ProductReviews } from '@/components/product-reviews'
 
-type Props = { params: Promise<{ id: string }> }
+type Props = {
+  params: Promise<{ id: string }>
+  searchParams: Promise<{ reviews?: string | string[]; demoReviews?: string | string[] }>
+}
 export function generateStaticParams() { return products.map(({ id }) => ({ id })) }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params
@@ -13,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   return product ? { title: `${product.name} — витаминс.com.ua`, description: product.description } : {}
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductPage({ params, searchParams }: Props) {
   const { id } = await params
   const product = products.find(item => item.id === id)
   if (!product) notFound()
@@ -29,16 +34,19 @@ export default async function ProductPage({ params }: Props) {
       </header>
       <figure className="product-detail-media"><ProductPhoto product={product} /><figcaption className="media-caption"><Package size={18} aria-hidden="true" /> Ілюстрація · маркування умовне</figcaption></figure>
       <div className="product-detail-copy">
-        <p className="product-description">{product.description}</p>
+        <nav className="product-jump-links" aria-label="Інформація про товар">
+          <a href="#description">Опис і характеристики</a>
+          <a href="#reviews">Відгуки</a>
+        </nav>
         <ProductPurchase product={product} />
-        <div className="product-perks"><div><Truck size={20} /> Варіанти доставки по Україні</div><div><ShieldCheck size={20} /> Без оплати в демоверсії</div></div>
+        <div className="product-perks"><div><Truck size={20} aria-hidden="true" /> Варіанти доставки по Україні</div><div><ShieldCheck size={20} aria-hidden="true" /> Без оплати в демоверсії</div></div>
         <div className="product-disclosures">
-          <details open><summary>Характеристики <ChevronDown size={18} /></summary><dl><div><dt>Формат</dt><dd>Капсули</dd></div><div><dt>В упаковці</dt><dd>{product.capsules} капсул</dd></div><div><dt>На етикетці</dt><dd>{product.strength}</dd></div><div><dt>Артикул</dt><dd className="font-mono">{product.id.toUpperCase()}</dd></div></dl></details>
-          <details><summary>Склад і застосування <ChevronDown size={18} /></summary>{product.ingredient && <p><strong>Основний компонент:</strong> {product.ingredient}</p>}<p>Перевіряйте повний склад, алергени та спосіб застосування на упаковці. Харчова добавка не замінює різноманітне харчування.</p></details>
-          <details><summary>Доставка й оплата <ChevronDown size={18} /></summary><p>Ви можете переглянути способи доставки під час демооформлення. Оплата та реальні відправлення не підключені.</p></details>
+          <details><summary>Доставка й оплата <ChevronDown size={18} aria-hidden="true" /></summary><p>Ви можете переглянути способи доставки під час демооформлення. Оплата та реальні відправлення не підключені.</p></details>
         </div>
       </div>
     </div>
+    <ProductInformation product={product} />
+    <ProductReviews productId={product.id} query={await searchParams} />
     <section className="section related-section"><div className="section-header"><h2>Також у каталозі</h2><Link className="text-link" href="/catalog">Усі товари <ArrowUpRight size={17} /></Link></div><div className="product-grid related-products">{related.map(item => <ProductCard key={item.id} product={item} />)}</div></section>
   </main>
 }
