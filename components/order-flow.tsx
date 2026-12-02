@@ -20,12 +20,12 @@ function CartItems() {
   const { lines, change, remove } = useCart()
   return <section className="shop-panel cart-panel" aria-labelledby="cart-items-title">
     <h2 id="cart-items-title">Товари в кошику</h2>
-    <ul>{lines.map(({ product, quantity }) => <li className="cart-row" key={product.id}>
+    <ul>{lines.map(({ id, product, quantity, demo }) => <li className="cart-row" key={id}>
       <Link href={`/product/${product.id}`} className="cart-thumbnail" aria-label={`Переглянути товар: ${product.name}`}><ProductPhoto product={product} decorative /></Link>
-      <div className="cart-item-info"><h3><Link href={`/product/${product.id}`}>{product.name}</Link></h3><p>{details(product)}</p><p>{money(product.price)} за упаковку</p></div>
-      <Quantity value={quantity} label={product.name} decrement={() => change(product.id, -1)} increment={() => change(product.id, 1)} />
+      <div className="cart-item-info"><h3><Link href={`/product/${product.id}`}>{product.name}</Link></h3><p>{details(product)}{demo && ' · демо'}</p><p>{money(product.price)} за упаковку</p></div>
+      <Quantity value={quantity} label={`${product.name}, ${product.capsules} капсул`} decrement={() => change(id, -1)} increment={() => change(id, 1)} />
       <strong className="cart-line-total">{money(product.price * quantity)}</strong>
-      <button type="button" className="icon-button cart-remove" aria-label={`Видалити: ${product.name}`} onClick={() => remove(product.id)}><Trash2 size={18} /></button>
+      <button type="button" className="icon-button cart-remove" aria-label={`Видалити: ${product.name}, ${product.capsules} капсул`} onClick={() => remove(id)}><Trash2 size={18} /></button>
     </li>)}</ul>
     <Link href="/catalog" className="text-link"><ArrowLeft size={17} /> Продовжити покупки</Link>
   </section>

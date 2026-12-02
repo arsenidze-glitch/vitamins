@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, Package, ShieldCheck, Truck } from 'lucide-react'
 import { categories, details, products } from '@/lib/catalog'
-import { ProductCard, ProductPhoto } from '@/components/product-card'
+import { ProductCard } from '@/components/product-card'
+import { ProductGallery } from '@/components/product-gallery'
 import { ProductPurchase } from '@/components/product-purchase'
 import { ProductInformation } from '@/components/product-information'
 import { ProductReviews } from '@/components/product-reviews'
@@ -32,7 +33,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         <h1>{product.name}</h1>
         <p className="product-spec-line">{details(product)}</p>
       </header>
-      <figure className="product-detail-media"><ProductPhoto product={product} /><figcaption className="media-caption"><Package size={18} aria-hidden="true" /> Ілюстрація · маркування умовне</figcaption></figure>
+      <figure className="product-detail-media"><ProductGallery product={product} /><figcaption className="media-caption"><Package size={18} aria-hidden="true" /> Ілюстрація · маркування умовне</figcaption></figure>
       <div className="product-detail-copy">
         <nav className="product-jump-links" aria-label="Інформація про товар">
           <a href="#description">Опис і характеристики</a>

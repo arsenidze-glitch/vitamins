@@ -12,7 +12,7 @@ export function ProductInformation({ product }: { product: Product }) {
           <p>Перевіряйте повний склад, алергени та спосіб застосування на упаковці. Харчова добавка не замінює різноманітне харчування.</p>
         </div>
         <div className="product-facts">
-          <h3>Характеристики</h3>
+          <h3>{product.variants?.length ? 'Характеристики базової упаковки' : 'Характеристики'}</h3>
           <dl>
             <div><dt>Формат</dt><dd>Капсули</dd></div>
             <div><dt>В упаковці</dt><dd>{product.capsules} капсул</dd></div>

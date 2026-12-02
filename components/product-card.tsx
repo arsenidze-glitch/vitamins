@@ -7,12 +7,12 @@ import { MAX_QUANTITY, useCart } from './cart-context'
 
 export function ProductPhoto({ product, decorative = false }: { product: Product; decorative?: boolean }) {
   const label = decorative ? undefined : `Ілюстрація упаковки: ${product.name}`
-  return product.image ? <div className="product-image" style={{ backgroundPosition: product.image }} role={label ? 'img' : undefined} aria-label={label} /> : <img className="product-photo" src={`/product-${product.id}.webp`} alt={label ?? ''} width={286} height={286} loading={decorative ? 'lazy' : 'eager'} />
+  return product.image ? <span className="product-image" style={{ backgroundPosition: product.image }} role={label ? 'img' : undefined} aria-label={label} /> : <img className="product-photo" src={`/product-${product.id}.webp`} alt={label ?? ''} width={286} height={286} loading={decorative ? 'lazy' : 'eager'} />
 }
 
 export function ProductCard({ product }: { product: Product }) {
   const { change, lines } = useCart()
-  const quantity = lines.find(line => line.product.id === product.id)?.quantity ?? 0
+  const quantity = lines.find(line => line.id === product.id)?.quantity ?? 0
   const tag = product.groups.includes('Акції') ? 'Акція' : product.groups.includes('Новинки') ? 'Новинка' : null
   const href = `/product/${product.id}`
   return <article className="product">
