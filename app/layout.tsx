@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { CartProvider } from '@/components/cart-context'
+import { ShopShell } from '@/components/shop-shell'
 import './globals.css'
 
 const manrope = Manrope({ subsets: ['latin', 'cyrillic'], variable: '--font-manrope' })
@@ -17,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="uk" className={`${manrope.variable} bg-background`}>
       <body className="antialiased">
-        {children}
+        <CartProvider><ShopShell>{children}</ShopShell></CartProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
