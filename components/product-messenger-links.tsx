@@ -24,6 +24,7 @@ export function ProductMessengerLinks({ telegram, viber }: Props) {
           )
         })}
       </div>
+      <p>Або зателефонуйте: <strong className="whitespace-nowrap text-foreground">(XXX) XXX-XX-XX</strong></p>
       {(!telegram || !viber) && <p id="product-messengers-status">{!telegram && !viber ? 'Посилання на чати ще не додано.' : `Посилання на ${telegram ? 'Viber' : 'Telegram'} ще не додано.`}</p>}
     </section>
   )
