@@ -8,12 +8,12 @@ import './globals.css'
 const manrope = Manrope({ subsets: ['latin', 'cyrillic'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
-  title: 'витаминс.com.ua — вітаміни та добавки на щодень',
-  description: 'Знайдіть вітаміни, мінерали та харчові добавки для вашого ритму життя на витаминс.com.ua.',
+  title: 'A24 — вітаміни та добавки на щодень',
+  description: 'Знайдіть вітаміни, мінерали та харчові добавки для вашого ритму життя на A24.',
   icons: { icon: '/vitaflux-icon.svg' },
 }
 
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#fdfcf8' }
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#193c49' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

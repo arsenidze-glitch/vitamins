@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Leaf, LockKeyhole, UserRound } from 'lucide-react'
 
-export const metadata = { title: 'Вхід до кабінету — витаминс.com.ua' }
+export const metadata = { title: 'Вхід до кабінету — A24' }
 
 export default function LoginPage() {
   return <main id="main" className="shell route-main">

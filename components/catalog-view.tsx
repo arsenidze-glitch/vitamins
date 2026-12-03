@@ -28,7 +28,7 @@ export function CatalogView({ slug, initialQuery, initialOffer }: { slug?: strin
       <aside className="shop-panel catalog-sidebar" aria-label="Категорії та фільтри">
         <h2>Категорії</h2>
         <nav className="category-list" aria-label="Категорії товарів"><Link href="/catalog" aria-current={!slug ? 'page' : undefined}>Усі товари <span className="category-count">{products.length}</span></Link>{categories.map(item => <Link key={item.slug} href={`/catalog/${item.slug}`} aria-current={slug === item.slug ? 'page' : undefined}>{item.name}<span className="category-count">{categoryCounts.get(item.slug)}</span></Link>)}</nav>
-        <details className="catalog-filters"><summary><SlidersHorizontal size={18} /> Фільтри {(query || offer || capsules || max) && <span className="category-count">Активні</span>}</summary><div className="catalog-filter-fields">
+        <details className="catalog-filters" open><summary><SlidersHorizontal size={18} /> Фільтри {(query || offer || capsules || max) && <span className="category-count">Активні</span>}</summary><div className="catalog-filter-fields">
         <label className="shop-field">Назва товару<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Наприклад, магній" /></label>
         <label className="shop-field">Ціна до, ₴<input type="number" min="0" inputMode="numeric" placeholder="Будь-яка" value={max} onChange={event => setMax(event.target.value)} /></label>
         <label className="shop-field">Кількість в упаковці<select value={capsules} onChange={event => setCapsules(event.target.value)}><option value="">Будь-яка</option>{packSizes.map(size => <option key={size} value={size}>{size} капсул</option>)}</select></label>

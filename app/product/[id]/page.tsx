@@ -16,7 +16,7 @@ export function generateStaticParams() { return products.map(({ id }) => ({ id }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params
   const product = products.find(item => item.id === id)
-  return product ? { title: `${product.name} — витаминс.com.ua`, description: product.description } : {}
+  return product ? { title: `${product.name} — A24`, description: product.description } : {}
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {

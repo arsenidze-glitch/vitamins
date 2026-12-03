@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export const metadata = { title: 'Контакти — витаминс.com.ua', robots: { index: false, follow: true } }
+export const metadata = { title: 'Контакти — A24', robots: { index: false, follow: true } }
 
 export default function ContactsPage() {
   return (
