@@ -5,6 +5,7 @@ import { categories, details, products } from '@/lib/catalog'
 import { ProductCard } from '@/components/product-card'
 import { ProductGallery } from '@/components/product-gallery'
 import { ProductPurchase } from '@/components/product-purchase'
+import { ProductMessengerLinks } from '@/components/product-messenger-links'
 import { ProductInformation } from '@/components/product-information'
 import { ProductRating, ProductReviewProvider, ProductReviews } from '@/components/product-reviews'
 
@@ -44,6 +45,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <a href="#reviews">Відгуки</a>
         </nav>
         <ProductPurchase product={product} />
+        <ProductMessengerLinks />
         <div className="product-perks"><div><Truck size={20} aria-hidden="true" /> Варіанти доставки по Україні</div><div><ShieldCheck size={20} aria-hidden="true" /> Без оплати в демоверсії</div></div>
         <div className="product-disclosures">
           <details><summary>Доставка й оплата <ChevronDown size={18} aria-hidden="true" /></summary><p>Ви можете переглянути способи доставки під час демооформлення. Оплата та реальні відправлення не підключені.</p></details>
