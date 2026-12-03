@@ -1,57 +1,11 @@
 'use client'
-
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Leaf, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
-import { categories, products } from '@/lib/catalog'
+import { ArrowRight, ArrowUpRight, Mountain, Truck, ShieldCheck, WalletCards, PackageCheck } from 'lucide-react'
+import { products, belongsToCategory } from '@/lib/catalog'
 import { popularBrands } from '@/lib/storefront-content'
 import { ProductCard } from './product-card'
-
-export function Storefront() {
-  const [selection, setSelection] = useState('Хіти')
-  const filtered = products.filter(item => item.groups.includes(selection))
-  return (
-    <main id="main" className="shell">
-      <section className="hero" aria-labelledby="hero-heading">
-        <div className="hero-copy">
-          <span className="eyebrow"><Leaf size={15} aria-hidden="true" /> витаминс.com.ua</span>
-          <h1 id="hero-heading">Вітаміни<br />на щодень.</h1>
-          <p>Вітаміни, мінерали й добавки для вашого ритму життя.</p>
-          <Link className="primary-action" href="/catalog">Перейти до каталогу <ArrowRight size={18} /></Link>
-          <ul className="hero-services" role="list">
-            <li><ShoppingBag size={16} aria-hidden="true" /> Замовлення онлайн</li>
-            <li><Truck size={16} aria-hidden="true" /> Новою поштою по Україні</li>
-          </ul>
-        </div>
-        <div className="hero-media"><Image className="hero-image" src="/vitamins-hero-branded.webp" alt="" fill preload sizes="(max-width: 740px) 100vw, (max-width: 1376px) 56vw, 740px" /></div>
-        <a className="hero-index" href="#categories" aria-label="Дивитися категорії"><ArrowDown size={18} /></a>
-      </section>
-      <section id="categories" className="section" aria-labelledby="categories-title">
-        <div className="section-header"><h2 id="categories-title">Категорії</h2><Link className="text-link" href="/catalog">Весь каталог <ArrowUpRight size={17} /></Link></div>
-        <div className="category-grid">
-          {categories.map(({ slug, name, icon: Icon }) => <Link href={`/catalog/${slug}`} className="category-tile" key={slug}><span className="category-icon"><Icon size={24} strokeWidth={1.65} aria-hidden="true" /></span><span>{name}</span><ArrowUpRight className="tile-arrow" size={15} aria-hidden="true" /></Link>)}
-        </div>
-      </section>
-      <section id="catalog" className="section" aria-labelledby="catalog-title">
-        <div className="section-header catalog-header"><div><p className="section-kicker">ДОБІРКА З КАТАЛОГУ</p><h2 id="catalog-title">Вибір покупців</h2></div><div className="filters" role="group" aria-label="Добірки">{['Хіти', 'Новинки', 'Акції'].map(name => <button key={name} aria-pressed={selection === name} onClick={() => setSelection(name)}>{name}</button>)}</div></div>
-        <div className="product-grid">{filtered.map(item => <ProductCard key={item.id} product={item} />)}</div>
-      </section>
-      <section id="brands" className="section" aria-labelledby="brands-title">
-        <div className="section-header"><h2 id="brands-title">Популярні бренди</h2></div>
-        <ul className="brand-links" role="list">
-          {popularBrands.map(({ slug, name }) => <li key={slug}><Link className="text-link" href={`/brands/${slug}`}>{name}</Link></li>)}
-        </ul>
-        <p className="brand-note">Бренди наведені для прикладу.</p>
-      </section>
-      <section id="about" className="section about-shop" aria-labelledby="about-title">
-        <div className="section-header"><h2 id="about-title">Про магазин</h2></div>
-        <div className="about-copy">
-          <p>витаминс.com.ua — магазин вітамінів, мінералів і харчових добавок. У каталозі можна порівняти склад, дозування та розмір упаковки, перш ніж зробити вибір.</p>
-          <p>Якщо ви шукаєте конкретний товар, скористайтеся пошуком. А щоб переглянути асортимент, відкрийте потрібну категорію або добірку бренду.</p>
-        </div>
-      </section>
-      <section id="delivery" className="delivery" aria-labelledby="delivery-title"><Truck size={26} aria-hidden="true" /><div><h2 id="delivery-title">Оплата й доставка</h2><p>У демоверсії можна переглянути варіанти доставки по Україні. Оплата та реальні відправлення ще не підключені.</p></div><ShieldCheck size={24} aria-hidden="true" /></section>
-    </main>
-  )
-}
+const featured=[['vitamins','Вітаміни'],['minerals','Мінерали'],['omega','Омега та жири'],['wellness','Здоров’я']]
+const perks=[{icon:ShieldCheck,title:'Оригінальна продукція',text:'Від перевірених виробників'},{icon:Truck,title:'Доставка по Україні',text:'У відділення або кур’єром'},{icon:WalletCards,title:'Зручна оплата',text:'При отриманні замовлення'},{icon:PackageCheck,title:'Швидке оформлення',text:'Усе на одній сторінці'}]
+export function Storefront(){const [selection,setSelection]=useState('Хіти');return <main id="main" className="shell home"><section className="summit" aria-labelledby="summit-title"><Image src="/a24-mountains.webp" fill preload sizes="100vw" alt="Мандрівниця на тлі гірських хребтів Карпат"/><div className="summit-copy"><span className="collection-label"><span/> ДОБІРКА A24</span><h1 id="summit-title">Енергія для<br/>нових вершин.</h1><p>Вітаміни та добавки для вашого ритму життя.<br/>Від щоденної рутини до великих пригод.</p><Link href="/catalog" className="summit-cta">До каталогу <ArrowRight size={19}/></Link></div><span className="place"><Mountain size={18}/> Українські Карпати</span></section><ul className="benefits">{perks.map(({icon:I,title,text})=><li key={title}><I size={27} strokeWidth={1.5}/><div><strong>{title}</strong><small>{text}</small></div></li>)}</ul><section id="categories" className="section"><div className="section-header"><div><p className="section-kicker">КАТАЛОГ A24</p><h2>Популярні категорії</h2></div><Link className="text-link" href="/catalog">Усі категорії <ArrowRight size={17}/></Link></div><div className="feature-grid">{featured.map(([id,title])=><Link className="feature-card" href={'/catalog/'+id} key={id}><Image src={'/a24-'+id+'.webp'} alt="" fill sizes="(max-width: 740px) 50vw, 25vw"/><div><small>У каталозі: {products.filter(p=>belongsToCategory(p,id)).length}</small><h3>{title}</h3></div><span><ArrowUpRight size={19}/></span></Link>)}</div></section><section id="catalog" className="section"><div className="section-header catalog-header"><div><p className="section-kicker">ДОБІРКА ТОВАРІВ</p><h2>Вибір покупців</h2></div><div className="filters" role="group" aria-label="Добірки">{['Хіти','Новинки','Акції'].map(n=><button key={n} aria-pressed={selection===n} onClick={()=>setSelection(n)}>{n}</button>)}</div></div><div className="product-grid">{products.filter(p=>p.groups.includes(selection)).map(p=><ProductCard key={p.id} product={p}/>)}</div></section><section className="section" id="brands"><div className="section-header"><h2>Популярні бренди</h2></div><ul className="brand-links">{popularBrands.map(b=><li key={b.slug}><Link className="text-link" href={'/brands/'+b.slug}>{b.name}</Link></li>)}</ul><p className="brand-note">Бренди наведені для прикладу.</p></section><section id="about" className="section about-shop"><div className="section-header"><h2>Про A24</h2></div><p>Вітаміни, мінерали й добавки в одному каталозі. Порівнюйте склад, дозування та розмір упаковки, щоб обрати потрібний товар.</p></section><section id="delivery" className="delivery"><Truck size={26}/><div><h2>Оплата й доставка</h2><p>Оберіть відділення Нової пошти або кур’єрську доставку. У демоверсії оплата та відправлення не здійснюються.</p></div></section></main>}

@@ -7,7 +7,7 @@ type Props = { params: Promise<{ category?: string[] }>; searchParams: Promise<{
 export async function generateMetadata({ params }: Props) {
   const { category } = await params
   const entry = categories.find(item => item.slug === category?.[0])
-  return { title: `${entry?.name ?? 'Каталог'} — витаминс.com.ua`, description: entry?.description ?? 'Каталог вітамінів, мінералів і добавок витаминс.com.ua.' }
+  return { title: `${entry?.name ?? 'Каталог'} — A24`, description: entry?.description ?? 'Каталог вітамінів, мінералів і добавок A24.' }
 }
 
 export default async function CatalogPage({ params, searchParams }: Props) {

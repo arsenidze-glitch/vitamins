@@ -13,7 +13,7 @@ async function getBrand(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props) {
   const brand = await getBrand(params)
-  return { title: `${brand.name} — витаминс.com.ua`, robots: { index: false, follow: true } }
+  return { title: `${brand.name} — A24`, robots: { index: false, follow: true } }
 }
 
 export default async function BrandPage({ params }: Props) {
