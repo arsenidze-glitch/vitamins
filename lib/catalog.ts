@@ -9,7 +9,11 @@ export const categories = [
   { slug: 'wellness', name: 'Здоров’я', icon: Leaf, description: 'Популярні добавки в різних форматах і дозуваннях.' },
 ]
 
+export type PublishedReview = { id: string; name: string; rating: number; date: string; text: string }
+
 type Product = {
+  publishedReviews?: PublishedReview[]
+  liveOffer?: { availability: 'InStock' | 'OutOfStock' | 'PreOrder' }
   id: string
   name: string
   capsules: number

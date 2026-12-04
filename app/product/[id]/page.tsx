@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { productMetadata, productSchema } from '@/lib/product-seo'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, ShieldCheck, Truck } from 'lucide-react'
 import { categories, details, products } from '@/lib/catalog'
@@ -17,7 +18,7 @@ export function generateStaticParams() { return products.map(({ id }) => ({ id }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params
   const product = products.find(item => item.id === id)
-  return product ? { title: `${product.name} — витаминс.com.ua`, description: product.description } : {}
+  return product ? productMetadata(product) : {}
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -30,7 +31,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const reviewPage = typeof reviews === 'string' && /^[1-9]\d*$/.test(reviews) ? Number(reviews) : 1
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><Link href={`/catalog/${product.category}`}>{category?.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
-    <ProductReviewProvider key={product.id} productId={product.id}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(product, reviewPage)).replace(/</g, '\\u003c') }} />
+    <ProductReviewProvider key={product.id} productId={product.id} published={product.publishedReviews}>
     <div className="product-detail-grid">
       <header className="product-detail-heading">
         <p className="section-kicker">{category?.name}</p>

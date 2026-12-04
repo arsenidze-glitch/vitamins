@@ -18,12 +18,12 @@ const demoReviews: Review[] = [
 
 const reviewDateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' })
 const reviewScoreFormat = new Intl.NumberFormat('uk-UA', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-const ReviewsContext = createContext<{ reviews: Review[]; addReview: (review: Review) => void } | null>(null)
+const ReviewsContext = createContext<{ reviews: Review[]; isPublished: boolean; addReview: (review: Review) => void } | null>(null)
 
-export function ProductReviewProvider({ productId, children }: { productId: string; children: ReactNode }) {
+export function ProductReviewProvider({ productId, published, children }: { productId: string; published?: Review[]; children: ReactNode }) {
   const [reviews, setReviews] = useState(() => productId === 'omega-3' ? demoReviews : [])
 
-  return <ReviewsContext.Provider value={{ reviews, addReview: review => setReviews(current => [review, ...current]) }}>
+  return <ReviewsContext.Provider value={{ reviews: published ?? reviews, isPublished: published !== undefined, addReview: review => setReviews(current => [review, ...current]) }}>
     {children}
   </ReviewsContext.Provider>
 }
@@ -35,13 +35,13 @@ function useProductReviews() {
 }
 
 export function ProductRating() {
-  const { reviews } = useProductReviews()
+  const { reviews, isPublished } = useProductReviews()
   const total = reviews.length
   const average = total ? reviews.reduce((sum, review) => sum + review.rating, 0) / total : 0
 
   return <a href="#reviews" className="product-rating-link" aria-live="polite">
     <Star size={16} fill={total ? 'currentColor' : 'none'} aria-hidden="true" />
-    {total ? <><strong>{reviewScoreFormat.format(average)} з 5</strong><span>· Демооцінок: {total}</span></> : <span>Поки без оцінок</span>}
+    {total ? <><strong>{reviewScoreFormat.format(average)} з 5</strong><span>· {isPublished ? 'Оцінок' : 'Демооцінок'}: {total}</span></> : <span>Поки без оцінок</span>}
   </a>
 }
 
@@ -87,7 +87,7 @@ function ReviewForm({ onAdd }: { onAdd: (review: Review) => void }) {
 }
 
 export function ProductReviews({ initialPage }: { initialPage: number }) {
-  const { reviews, addReview } = useProductReviews()
+  const { reviews, addReview, isPublished } = useProductReviews()
   const [page, setPage] = useState(initialPage)
   const totalPages = Math.max(1, Math.ceil(reviews.length / pageSize))
   const currentPage = Math.min(page, totalPages)
@@ -105,7 +105,7 @@ export function ProductReviews({ initialPage }: { initialPage: number }) {
             </div>
           ) : (
             <>
-              <p id="demo-review-note" className="product-review-toolbar">Демонстраційні відгуки, не оцінки покупців.</p>
+              <p id="demo-review-note" className="product-review-toolbar">{isPublished ? 'Опубліковані відгуки про товар.' : 'Демонстраційні відгуки, не оцінки покупців.'}</p>
               <ul className="product-review-list" aria-describedby="demo-review-note">
                 {reviews.slice(offset, offset + pageSize).map(review => (
                   <li key={review.id}>
@@ -132,7 +132,7 @@ export function ProductReviews({ initialPage }: { initialPage: number }) {
             </>
           )}
         </div>
-        <ReviewForm onAdd={review => { addReview(review); setPage(1) }} />
+        {!isPublished && <ReviewForm onAdd={review => { addReview(review); setPage(1) }} />}
       </div>
     </section>
   )
