@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { productMetadata, productSchema } from '@/lib/product-seo'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, ShieldCheck, Truck } from 'lucide-react'
 import { categories, details, products } from '@/lib/catalog'
 import { ProductCard } from '@/components/product-card'
 import { ProductGallery } from '@/components/product-gallery'
 import { ProductPurchase } from '@/components/product-purchase'
+import { ProductMessengerLinks } from '@/components/product-messenger-links'
 import { ProductInformation } from '@/components/product-information'
 import { ProductRating, ProductReviewProvider, ProductReviews } from '@/components/product-reviews'
 
@@ -16,7 +18,7 @@ export function generateStaticParams() { return products.map(({ id }) => ({ id }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params
   const product = products.find(item => item.id === id)
-  return product ? { title: `${product.name} — витаминс.com.ua`, description: product.description } : {}
+  return product ? productMetadata(product) : {}
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -29,7 +31,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const reviewPage = typeof reviews === 'string' && /^[1-9]\d*$/.test(reviews) ? Number(reviews) : 1
   return <main id="main" className="shell route-main">
     <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><Link href="/catalog">Каталог</Link><span aria-hidden="true">/</span><Link href={`/catalog/${product.category}`}>{category?.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
-    <ProductReviewProvider key={product.id} productId={product.id}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(product, reviewPage)).replace(/</g, '\\u003c') }} />
+    <ProductReviewProvider key={product.id} productId={product.id} published={product.publishedReviews}>
     <div className="product-detail-grid">
       <header className="product-detail-heading">
         <p className="section-kicker">{category?.name}</p>
@@ -44,6 +47,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <a href="#reviews">Відгуки</a>
         </nav>
         <ProductPurchase product={product} />
+        <ProductMessengerLinks />
         <div className="product-perks"><div><Truck size={20} aria-hidden="true" /> Варіанти доставки по Україні</div><div><ShieldCheck size={20} aria-hidden="true" /> Без оплати в демоверсії</div></div>
         <div className="product-disclosures">
           <details><summary>Доставка й оплата <ChevronDown size={18} aria-hidden="true" /></summary><p>Ви можете переглянути способи доставки під час демооформлення. Оплата та реальні відправлення не підключені.</p></details>
